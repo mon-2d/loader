@@ -1,17 +1,27 @@
-if (getgenv().UC_LOADED) then
-    return;
-end;
-getgenv().UC_LOADED = true;
-if (game.GameId == 1008451066) then
-    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/ff0850aeaef1c7f649d5bd3acf995976.lua" ))()
-end;
-if (game.GameId == 6035872082) then
-    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/820752256ceb15cff17a05fd607aaf8b.lua"))()
-end;
-if (game.GameId == 73885730) then
-    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/0158676e88c011020a5b3a5906b9d565.lua" ))()
-end;
-if (game.PlaceId == 114234929420007) then
-    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/27a3877e7273ed8c9cf12d2bd25c0e11.lua" ))()
-end;
-loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/5e0225ad1ab8668fb102acc2a4e64bc9.lua"))()
+if getgenv().UC_LOADED then return end
+getgenv().UC_LOADED = true
+
+local base = "https://api.luarmor.net/files/v4/loaders/"
+
+local byGameId = {
+    [1008451066] = "ff0850aeaef1c7f649d5bd3acf995976",
+    [6035872082] = "820752256ceb15cff17a05fd607aaf8b",
+    [73885730]   = "0158676e88c011020a5b3a5906b9d565",
+}
+
+local byPlaceId = {
+    [114234929420007] = "27a3877e7273ed8c9cf12d2bd25c0e11",
+}
+
+local universal = "5e0225ad1ab8668fb102acc2a4e64bc9"
+
+local id = byPlaceId[game.PlaceId] or byGameId[game.GameId] or universal
+
+local ok, err = pcall(function()
+    loadstring(game:HttpGet(base .. id .. ".lua"))()
+end)
+
+if not ok then
+    getgenv().UC_LOADED = false
+    warn("[UC] load failed:", err)
+end
