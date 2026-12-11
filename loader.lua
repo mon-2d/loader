@@ -8,7 +8,7 @@ end;
 if (game.GameId == 6035872082) then
     loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/820752256ceb15cff17a05fd607aaf8b.lua"))()
 end;
-if (game.PlaceId == 155615604) then
+if (game.PlaceId == 73885730) then
     loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/0158676e88c011020a5b3a5906b9d565.lua" ))()
 end;
 if (game.PlaceId == 114234929420007) then
